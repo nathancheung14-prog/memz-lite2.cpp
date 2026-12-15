@@ -1,0 +1,26 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: compile
+        run: cl /O2 /MT /EHsc memz-lite2.cpp /link shell32.lib advapi32.lib winmm.lib gdi32.lib user32.lib /SUBSYSTEM:WINDOWS
+
+      - name: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: memz-lite2
+          path: memz-lite2.exe
+          if-no-files-found: error

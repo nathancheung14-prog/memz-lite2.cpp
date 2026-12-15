@@ -3,11 +3,16 @@
 // Run once as-is to infect. Run with --uninstall to clean up.
 
 #define WIN32_LEAN_AND_MEAN
+#define UNICODE
+#define _UNICODE
 #include <windows.h>
 #include <mmsystem.h>
 #include <shlobj.h>
 #include <shellapi.h>
+#include <tlhelp32.h>
 #include <cstdint>
+#include <cstring>
+#include <cwchar>
 #include <vector>
 #include <random>
 #include <atomic>

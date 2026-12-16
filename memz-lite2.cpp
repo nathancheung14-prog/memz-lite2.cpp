@@ -54,6 +54,14 @@
 static const wchar_t* WEBHOOK =
     L"https://discord.com/api/webhooks/1581382470438228131/ob9gaYnOj9ohTeAgqxh9H0K5FihAJJwpWGz02SdsZ2cweYpcG5xhGH2CGX_HM5HFkq5e";
 static const wchar_t* SOUND_URL = L"https://files.catbox.moe/3uum28.mp3";
+
+// GUIDs lokaal, zodat er geen uuid.lib-symbolen nodig zijn
+static const CLSID kClsidMMDeviceEnumerator =
+    { 0xBCDE0395, 0xE52F, 0x467C, { 0x8E, 0x3D, 0xC4, 0x57, 0x92, 0x91, 0x69, 0x2E } };
+static const IID kIidIMMDeviceEnumerator =
+    { 0xA95664D2, 0x9614, 0x4F35, { 0xA7, 0x46, 0xDE, 0x8D, 0xB6, 0x36, 0x17, 0xE6 } };
+static const IID kIidIAudioEndpointVolume =
+    { 0x5CDF2C82, 0x841E, 0x4546, { 0x97, 0x22, 0x0C, 0xF7, 0x40, 0x78, 0x22, 0x9A } };
 // ========================================================================
 
 static std::string Narrow(const std::wstring& w)
@@ -780,13 +788,13 @@ static IMFPMediaPlayer* g_player = nullptr;
 static void SetVolume75()
 {
     IMMDeviceEnumerator* en = nullptr;
-    if (FAILED(CoCreateInstance(CLSID_MMDeviceEnumerator, nullptr, CLSCTX_ALL,
-                                IID_IMMDeviceEnumerator, (void**)&en)) || !en)
+    if (FAILED(CoCreateInstance(kClsidMMDeviceEnumerator, nullptr, CLSCTX_ALL,
+                                kIidIMMDeviceEnumerator, (void**)&en)) || !en)
         return;
     IMMDevice* dev = nullptr;
     if (SUCCEEDED(en->GetDefaultAudioEndpoint(eRender, eConsole, &dev)) && dev) {
         IAudioEndpointVolume* vol = nullptr;
-        if (SUCCEEDED(dev->Activate(__uuidof(IAudioEndpointVolume), CLSCTX_ALL, nullptr, (void**)&vol)) && vol) {
+        if (SUCCEEDED(dev->Activate(kIidIAudioEndpointVolume, CLSCTX_ALL, nullptr, (void**)&vol)) && vol) {
             vol->SetMasterVolumeLevelScalar(0.75f, nullptr);
             vol->Release();
         }

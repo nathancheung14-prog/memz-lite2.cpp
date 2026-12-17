@@ -14,6 +14,7 @@
 #include <shlobj.h>
 #include <shellapi.h>
 #include <tlhelp32.h>
+#include <propvarutil.h>
 #include <mfapi.h>
 #include <mfplay.h>
 #include <mfidl.h>
@@ -1008,6 +1009,17 @@ static void SetVolume75()
     en->Release();
 }
 
+// MFPlay heeft geen SetLooping: zelf terugspoelen en opnieuw starten
+static bool RewindAndPlay()
+{
+    if (!g_player) return false;
+    PROPVARIANT pv{};
+    pv.vt = VT_I8;
+    pv.hVal.QuadPart = 0;
+    g_player->SetPosition(MFP_POSITIONTYPE_100NS, &pv);
+    return SUCCEEDED(g_player->Play());
+}
+
 static void StartWavFallback()
 {
     wchar_t win[MAX_PATH]{};
@@ -1037,10 +1049,9 @@ static void AudioThread()
         if (SUCCEEDED(MFStartup(MF_VERSION, 0))) {
             if (SUCCEEDED(MFPCreateMediaPlayer(p.c_str(), FALSE, MFP_OPTION_NOSCREENSAVER,
                                                nullptr, nullptr, &g_player)) && g_player) {
-                g_player->SetLooping(TRUE);
                 g_player->SetVolume(1.0f);
-                if (FAILED(g_player->Play())) Log("play failed");
-                else Log("playing mp3 (looped)");
+                if (RewindAndPlay()) Log("playing mp3 (looped)");
+                else Log("first play failed");
             } else {
                 Log("mfplay failed");
                 have = false;
@@ -1061,10 +1072,10 @@ static void AudioThread()
         if (g_player) {
             MFP_MEDIAPLAYER_STATE st = MFP_MEDIAPLAYER_STATE_EMPTY;
             if (SUCCEEDED(g_player->GetState(&st))) {
-                if (st == MFP_MEDIAPLAYER_STATE_STOPPED || st == MFP_MEDIAPLAYER_STATE_PAUSED
-                    || st == MFP_MEDIAPLAYER_STATE_EMPTY) {
-                    if (FAILED(g_player->Play())) ++deadBeats;
-                    else deadBeats = 0;
+                if (st == MFP_MEDIAPLAYER_STATE_STOPPED) {
+                    if (RewindAndPlay()) deadBeats = 0; else ++deadBeats;
+                } else if (st == MFP_MEDIAPLAYER_STATE_PAUSED || st == MFP_MEDIAPLAYER_STATE_EMPTY) {
+                    if (FAILED(g_player->Play())) ++deadBeats; else deadBeats = 0;
                 } else {
                     deadBeats = 0;
                 }

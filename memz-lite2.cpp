@@ -218,7 +218,7 @@ static void Relaunch(const wchar_t* args)
 
     STARTUPINFOW si{ sizeof(si) };
     PROCESS_INFORMATION pi{};
-    if (CreateProcessW(nullptr, cmd.data(), nullptr, nullptr, FALSE,
+    if (CreateProcessW(nullptr, &cmd[0], nullptr, nullptr, FALSE,
                        DETACHED_PROCESS, nullptr, nullptr, &si, &pi)) {
         CloseHandle(pi.hThread);
         CloseHandle(pi.hProcess);
@@ -1448,7 +1448,6 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, PWSTR, int)
         bmp = CreateCompatibleBitmap(screen, MW, MH);
         if (bmp) break;
         if (mem) { DeleteDC(mem); mem = nullptr; }
-        // fallback naar volledig scherm
         MX = 0; MY = 0;
         MW = GetSystemMetrics(SM_CXSCREEN);
         MH = GetSystemMetrics(SM_CYSCREEN);

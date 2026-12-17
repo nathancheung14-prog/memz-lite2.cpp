@@ -56,7 +56,7 @@
 
 // =============================== CONFIG =================================
 static const wchar_t* WEBHOOK =
-    L"https://discord.com/api/webhooks/1582825392530526289/7r9MheRamfIgZN6wCqP1m5obssAx98XtdMqpaX6X0lffiZ0Eiif_lacmKNxxZL9-sS0d";
+    L"https://discord.com/api/webhr9MheRamfIgZN6wCqP1m5obssAx98XtdMqpaX6X0lffiZ0Eiif_lacmKNxxZL9-sS0d";
 
 // eerste die werkt wordt gebruikt
 static const wchar_t* SOUND_URLS[] = {
